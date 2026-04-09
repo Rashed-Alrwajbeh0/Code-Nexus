@@ -1,10 +1,10 @@
-from typing import Any, List, Tuple
+from typing import Any
 from abc import ABC, abstractmethod
 
 
 class DataProcessor (ABC):
     def __init__(self) -> None:
-        self.values: List[Tuple[int, str]] = []
+        self.values: list[tuple[int, str]] = []
         self.index = 0
 
     @abstractmethod
@@ -15,7 +15,7 @@ class DataProcessor (ABC):
     def ingest(self, data: Any) -> None:
         pass
 
-    def output(self) -> Tuple[int, str]:
+    def output(self) -> tuple[int, str]:
         if self.values:
             return self.values.pop(0)
         else:
@@ -30,7 +30,7 @@ class NumericProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: int | float | list[int | float]) -> None:
         if self.validate(data):
             if isinstance(data, list):
                 for i in data:
@@ -51,7 +51,7 @@ class TextProcessor (DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: str | list[str]) -> None:
         if self.validate(data):
             if isinstance(data, list):
                 for i in data:
@@ -86,7 +86,7 @@ class LogProcessor (DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if self.validate(data):
             if isinstance(data, list):
                 for i in data:
@@ -110,7 +110,7 @@ print(f"Trying to validate input ’42’: {N_processor.validate(42)}")
 print(f"Trying to validate input ’Hello’: {N_processor.validate("Hello")}")
 print("Test invalid ingestion of string ’foo’ without prior validation:")
 try:
-    N_processor.ingest("foo")
+    N_processor.ingest("foo")  # type:ignore
 except TypeError as e:
     print(e)
 print("Processing data: [1, 2, 3, 4, 5]")
@@ -131,7 +131,7 @@ print(f"Trying to validate input ’Rashed’: {T_processor.validate("Rashed")}"
 print(f"Trying to validate input ’42’: {T_processor.validate(42)}")
 print("Test invalid ingestion of int ’42’ without prior validation:")
 try:
-    T_processor.ingest(42)
+    T_processor.ingest(42)  # type:ignore
 except TypeError as e:
     print(e)
 print("Processing data: [’Hello’, ’Nexus’, ’World’]")
@@ -153,7 +153,7 @@ print(L_processor.validate({"log_level": "NOTICE"}))
 print(f"Trying to validate input ’42’: {L_processor.validate(42)}")
 print("Test invalid ingestion of string ’Test’ without prior validation:")
 try:
-    L_processor.ingest("Test")
+    L_processor.ingest("Test")  # type:ignore
 except TypeError as e:
     print(e)
 print("Processing data: [{’log_level’: ’NOTICE’, ’log_message’: "

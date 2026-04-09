@@ -1,10 +1,10 @@
-from typing import Any, List, Tuple
+from typing import Any
 from abc import ABC, abstractmethod
 
 
 class DataProcessor (ABC):
     def __init__(self) -> None:
-        self.values: List[Tuple[int, str]] = []
+        self.values: list[tuple[int, str]] = []
         self.index = 0
         self.total = 0
         self.__name = ""
@@ -17,7 +17,7 @@ class DataProcessor (ABC):
     def ingest(self, data: Any) -> None:
         pass
 
-    def output(self) -> Tuple[int, str]:
+    def output(self) -> tuple[int, str]:
         if self.values:
             self.total -= 1
             return self.values.pop(0)
@@ -39,7 +39,7 @@ class NumericProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: int | float | list[int | float]) -> None:
         if self.validate(data):
             if isinstance(data, list):
                 for i in data:
@@ -62,7 +62,7 @@ class TextProcessor (DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: str | list[str]) -> None:
         if self.validate(data):
             if isinstance(data, list):
                 for i in data:
@@ -99,7 +99,7 @@ class LogProcessor (DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if self.validate(data):
             if isinstance(data, list):
                 for i in data:
@@ -120,7 +120,7 @@ class LogProcessor (DataProcessor):
 
 class DataStream:
     def __init__(self) -> None:
-        self.Processores: List[DataProcessor] = []
+        self.Processores: list[DataProcessor] = []
 
     def register_processor(self, proc: DataProcessor) -> None:
         print(f"Registering {proc.get_name()}")
@@ -180,7 +180,7 @@ data_stream.process_stream([
         "ssh instead"}, {"log_level": "INFO", "log_message": "User "
      "wil is connected"}], 42, ["Hi", "five"]])
 data_stream.print_processors_stats()
-print("Consume some elements from the data processors:"
+print("\nConsume some elements from the data processors:"
       " Numeric 3, Text 2, Log 1")
 try:
     for i in range(3):
